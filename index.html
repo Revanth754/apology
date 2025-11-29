@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>apology from spidey</title>
+
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: white; }
+
+    /* ---------- Video Background ---------- */
+    #myVideo {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        object-fit: cover; z-index: -1;
+    }
+
+    /* ---------- Full-screen semi-transparent overlay ---------- */
+    .overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: rgba(0, 0, 0, 0.55);
+        z-index: -1;
+    }
+
+    /* ---------- Fade Animation ---------- */
+    .fade { animation: fadeIn 1.2s forwards; opacity: 0; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .fade-out { animation: fadeOut 0.6s forwards; }
+    @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+    /* ---------- Text Box ---------- */
+    .content {
+        max-width: 900px;
+        margin: 20px auto;
+        background-color: rgba(0, 0, 0, 0.55);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: left;
+        overflow-y: auto;
+        max-height: 90vh;
+        opacity: 0;
+        animation: fadeIn 1.2s forwards; /* Fade-in on page load */
+    }
+
+    h1 { font-size: 2.2rem; margin-bottom: 20px; text-align: center; }
+    p { font-size: 1.15rem; line-height: 1.6; }
+
+    /* ---------- Button ---------- */
+    .btn {
+        display: block;
+        width: 160px;
+        margin: 20px auto 0 auto;
+        padding: 10px 0;
+        background-color: crimson;
+        color: white;
+        font-size: 2.0rem;
+        text-align: center;
+        text-decoration: none;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 5px #900;
+        position: relative;
+    }
+
+    .btn:hover { background-color: darkred; transform: translateY(2px); box-shadow: 0 3px #900; }
+    .btn:active { transform: translateY(4px); box-shadow: 0 1px #900; }
+
+    @media (min-width: 769px) {
+        .content { max-width: 1200px; margin: 20px auto; padding: 40px; border-radius: 20px; max-height: 95vh; }
+        h1 { font-size: 2.8rem; }
+        p { font-size: 1.29rem; }
+    }
+
+    @media (max-width: 768px) {
+        h1 { font-size: 1.7rem; }
+        p { font-size: 1rem; }
+        .content { margin: 15px; padding: 15px; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop id="myVideo">
+    <source src="media/capf.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+</video>
+
+<!-- Background Audio -->
+<audio id="bgAudio" loop>
+    <source src="media/1mp.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Full-screen overlay -->
+<div class="overlay"></div>
+
+<!-- Text Box -->
+<div class="content fade">
+
+    <h1 id="title" class="fade">والله آسف جدًا على اللي صار.</h1>
+
+    <p id="text" class="fade">
+        والله يا رهام,
+        <br><br>
+        آسف جدًا على اللي قلته اليوم الآخر. كنت أحس بالوحدة والانزعاج، وسمحت لمشاعري تتحكّم بكلامي بدل التفكير. ما كان من العدل إني أقول إنك ما تهتمين بي، وأدركت الآن إن كلامي جرّحك. 💛
+        <br><br>
+        أفهم الحين إن رد فعلك وراني قدّيش تهتمين بي. أنا فسّرت ردودك القصيرة بطريقة خاطئة وسمحت لمشاعري تسيطر عليّ. والله آسف على أي كلام جارح.
+        <br><br>
+        أتمنى نتجاوز هالموقف. أنا أقدّر صداقتنا جدًا، وما أبي لحظة غضب مني تأثر على علاقتنا أو على كل التقدير والمحبة بيننا. 🙏
+        <br><br>
+        إذا تقدرين تسامحيني، تذكّري إنك بالفعل جزء مهم من حياتي، وما أبي خطئي يغيّر هالشي. وإذا سامحتني، أوعدك إني أقدّر صداقتنا أكثر من أي وقت مضى، إلى الأبد. 🌷
+    </p>
+
+    <button class="btn" id="changeBtn">أنا سامحتك.</button>
+</div>
+
+<script>
+  // ----------------- CONFIG -----------------
+  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwQp8UHuqoYrRBqihKbWZ7AU4dGy9EF1sk2aBG-nNO7u2O6lBYjRxE-8QDPWweLGzk31Q/exec'; // Replace this with your real link
+
+  const bgAudio = document.getElementById('bgAudio');
+  const video = document.getElementById('myVideo');
+  const title = document.getElementById('title');
+  const text = document.getElementById('text');
+  const btn = document.getElementById('changeBtn');
+
+  // Play audio on first interaction
+  function playAudio() {
+      bgAudio.play().catch(err => console.log("Autoplay prevented:", err));
+      window.removeEventListener('click', playAudio);
+      window.removeEventListener('touchstart', playAudio);
+  }
+  window.addEventListener('click', playAudio);
+  window.addEventListener('touchstart', playAudio);
+
+  // Send click to Google Sheet
+  function sendClickToSheet() {
+      if (!WEB_APP_URL || WEB_APP_URL === 'https://script.google.com/macros/s/AKfycbwQp8UHuqoYrRBqihKbWZ7AU4dGy9EF1sk2aBG-nNO7u2O6lBYjRxE-8QDPWweLGzk31Q/exec') {
+          console.warn('WEB_APP_URL not set — click NOT sent.');
+          return;
+      }
+
+      const payload = {
+          clicked: true,
+          page: location.href,
+          client: navigator.userAgent,
+          ts: new Date().toISOString()
+      };
+
+      try {
+          if (navigator.sendBeacon) {
+              const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+              navigator.sendBeacon(WEB_APP_URL, blob);
+          } else {
+              fetch(WEB_APP_URL, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(payload)
+              });
+          }
+      } catch (err) {
+          console.warn('error sending click:', err);
+      }
+  }
+
+  // Button click — fade-out → change text → fade-in
+  btn.addEventListener('click', () => {
+      sendClickToSheet();
+
+      // fade out old content
+      title.classList.add('fade-out');
+      text.classList.add('fade-out');
+
+      setTimeout(() => {
+          // update videos and audio
+          video.src = "media/vid2.mp4";
+          bgAudio.src = "media/mp2.mp3";
+          bgAudio.load();
+          bgAudio.play().catch(err => console.log("Autoplay prevented:", err));
+
+          // replace text content
+          title.textContent = "🥹شكراً لكِ إنك تقبّلتيني مرّة ثانية.";
+          text.innerHTML = " الحمد لله اللي جمعنا في هذه الحياة، وأنا ممتنّ له جدًا.🙂‍↕️Playing OW the night we met for first time was one of the best things I’ve done...";
+
+          // remove fade-out
+          title.classList.remove('fade-out');
+          text.classList.remove('fade-out');
+
+          // fade-in new content
+          title.classList.add('fade');
+          text.classList.add('fade');
+
+          btn.style.display = "none";
+      }, 600); // match fade-out duration
+  });
+</script>
+
+</body>
+</html>
